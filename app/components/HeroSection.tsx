@@ -211,15 +211,19 @@ export default function HeroSection() {
           {/* Content Overlay */}
           <div className="hero-content">
             <div className="caption">
-              <h1 className="title-creative">Creative</h1>
+              <h1 className="sr-only">
+                iConcept: creative digital agency in Dubai for websites,
+                campaign microsites, CGI, film and AI
+              </h1>
+              <span className="hero-word title-creative" aria-hidden="true">Creative</span>
               <div className="title-row">
                 <p className="tagline">
                   Thrive in a fast-paced digital world with cutting-edge
                   marketing, design, and development solutions.
                 </p>
-                <h1 className="title-digital">digital</h1>
+                <span className="hero-word title-digital" aria-hidden="true">digital</span>
               </div>
-              <h1 className="title-agency">agency</h1>
+              <span className="hero-word title-agency" aria-hidden="true">agency</span>
             </div>
 
             
@@ -466,7 +470,8 @@ export default function HeroSection() {
           flex-direction: column;
         }
 
-        .caption h1 {
+        .caption .hero-word {
+          display: block;
           font-size: 6rem;
           font-weight: 500;
           line-height: 0.95;
@@ -766,7 +771,7 @@ export default function HeroSection() {
         }
 
         @media (max-width: 1400px) {
-          .caption h1 {
+          .caption .hero-word {
             font-size: 5rem;
           }
         }
@@ -794,13 +799,13 @@ export default function HeroSection() {
             width: 50%;
           }
 
-          .caption h1 {
+          .caption .hero-word {
             font-size: 4rem;
           }
         }
 
         @media (max-width: 768px) {
-          .caption h1 {
+          .caption .hero-word {
             font-size: 3rem;
           }
 

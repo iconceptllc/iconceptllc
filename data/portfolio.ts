@@ -210,7 +210,7 @@ export const portfolioProjects: PortfolioProject[] = [
     overview:
       "A QR-driven promotional microsite developed for Alpro allowing customers to enter a prize draw and win a premium Barista Touch coffee machine after purchasing Alpro products.",
     description:
-      "The Scan & Win Barista Touch Coffee Machineâ€ campaign microsite was created to increase product visibility and customer engagement for Alpro across retail locations. Customers who purchased any Alpro product could scan a QR code displayed on packaging or in-store promotional materials to access the campaign microsite.<br>Upon landing on the site, users entered the draw by filling out a simple submission form with their basic details and purchase information. After successful entry, participants were automatically registered for a chance to win a premium Barista Touch coffee machine.<br>The microsite was built with a mobile-first approach to ensure smooth access via QR scans, fast form submission, and seamless participation across devices. The platform supported high campaign traffic, secure data collection, and efficient draw management while maintaining Alpro's clean and modern brand identity throughout the user journey.",
+      "The 'Scan & Win Barista Touch Coffee Machine' campaign microsite was created to increase product visibility and customer engagement for Alpro across retail locations. Customers who purchased any Alpro product could scan a QR code displayed on packaging or in-store promotional materials to access the campaign microsite.<br>Upon landing on the site, users entered the draw by filling out a simple submission form with their basic details and purchase information. After successful entry, participants were automatically registered for a chance to win a premium Barista Touch coffee machine.<br>The microsite was built with a mobile-first approach to ensure smooth access via QR scans, fast form submission, and seamless participation across devices. The platform supported high campaign traffic, secure data collection, and efficient draw management while maintaining Alpro's clean and modern brand identity throughout the user journey.",
     features: [
       "QR  Campaign Entry",
       "Simple Draw Entry Form",
@@ -356,7 +356,7 @@ export const portfolioProjects: PortfolioProject[] = [
     overview:
       "A QR-driven promotional microsite for Almarai, encouraging customers to participate in a product-based contest at Panda stores across Saudi Arabia",
     description:
-      "The 'Win With Almarai' campaign microsite was developed to increase in-store engagement and brand visibility for . Customers visiting Panda stores in the Kingdom of Saudi Arabia could participate by taking a photo of Almarai products in their Panda shopping cart, scanning a QR code, and uploading the image along with their name and contact details to enter the contest.<br>The microsite was designed with a mobile-first approach to ensure seamless participation via QR code scans, fast image uploads, and smooth form submission. It handled high volumes of entries while maintaining data security and reinforced Almarai's retail presence and customer engagement within the KSA market.",
+      "The 'Win With Almarai' campaign microsite was developed to increase in-store engagement and brand visibility for Almarai. Customers visiting Panda stores in the Kingdom of Saudi Arabia could participate by taking a photo of Almarai products in their Panda shopping cart, scanning a QR code, and uploading the image along with their name and contact details to enter the contest.<br>The microsite was designed with a mobile-first approach to ensure seamless participation via QR code scans, fast image uploads, and smooth form submission. It handled high volumes of entries while maintaining data security and reinforced Almarai's retail presence and customer engagement within the KSA market.",
     features: [
        "QR  Campaign Entry",
         "Photo Upload Submission",
@@ -837,7 +837,7 @@ export const portfolioProjects: PortfolioProject[] = [
   
   {
     slug: "win-with-persil-microsite",
-    title: "Persil Win With Persilâ€ Campaign Microsite GCC Region (2023)",
+    title: "Persil 'Win With Persil' Campaign Microsite GCC Region (2023)",
     subtitle: "Multi-Country Promotional Campaign Platform",
     category: "Micro Sites",
     client: "Persil",
