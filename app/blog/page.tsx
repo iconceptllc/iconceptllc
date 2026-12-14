@@ -7,23 +7,23 @@ import { getPosts } from "@/lib/wordpress";
 import type { WPPost } from "@/types/wordpress";
 
 export const metadata: Metadata = {
-  title: "Blog | iConcept",
+  title: { absolute: "Blog | iConcept" },
   description:
     "Insights, tips, and creative inspiration from the iConcept team — Dubai's leading creative and digital agency.",
   openGraph: {
-    title: "Blog | iConcept",
+    title: { absolute: "Blog | iConcept" },
     description:
       "Insights, tips, and creative inspiration from the iConcept team — Dubai's leading creative and digital agency.",
-    url: "https://iconceptme.com/blog",
+    url: "https://www.iconceptme.com/blog",
     siteName: "iConcept",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog | iConcept",
+    title: { absolute: "Blog | iConcept" },
     description: "Insights, tips, and creative inspiration from the iConcept team.",
   },
-  alternates: { canonical: "https://iconceptme.com/blog" },
+  alternates: { canonical: "https://www.iconceptme.com/blog" },
 };
 
 interface PageProps {

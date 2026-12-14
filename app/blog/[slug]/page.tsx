@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const post = await getPost(slug);
 
-  if (!post) return { title: "Post Not Found | iConcept" };
+  if (!post) return { title: "Post not found" };
 
   const title = post.title.rendered.replace(/<[^>]+>/g, "");
   const description = post.excerpt.rendered
@@ -37,10 +37,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .trim()
     .slice(0, 160);
   const image = getFeaturedImage(post);
-  const canonical = `https://iconceptme.com/blog/${slug}`;
+  const canonical = `https://www.iconceptme.com/blog/${slug}`;
 
   return {
-    title: `${title} | iConcept Blog`,
+    title: { absolute: `${title} | iConcept Blog` },
     description,
     openGraph: {
       title,
@@ -84,10 +84,10 @@ export default async function BlogPostPage({ params }: PageProps) {
     publisher: {
       "@type": "Organization",
       name: "iConcept",
-      logo: { "@type": "ImageObject", url: "https://iconceptme.com/imgs/iconcept-logo.webp" },
+      logo: { "@type": "ImageObject", url: "https://www.iconceptme.com/imgs/iconcept-logo.webp" },
     },
     ...(image && { image }),
-    url: `https://iconceptme.com/blog/${slug}`,
+    url: `https://www.iconceptme.com/blog/${slug}`,
   };
 
   return (

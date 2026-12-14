@@ -21,10 +21,15 @@ export async function getPosts(page = 1): Promise<WPPostsResponse> {
 }
 
 export async function getPost(slug: string): Promise<WPPost | null> {
-  const res = await fetch(
-    `${WP_API}/posts?_embed&slug=${encodeURIComponent(slug)}&status=publish`,
-    { next: { revalidate: 300 } }
-  );
+  let res: Response;
+  try {
+    res = await fetch(
+      `${WP_API}/posts?_embed&slug=${encodeURIComponent(slug)}&status=publish`,
+      { next: { revalidate: 300 } }
+    );
+  } catch {
+    return null;
+  }
 
   if (!res.ok) return null;
 
@@ -33,10 +38,16 @@ export async function getPost(slug: string): Promise<WPPost | null> {
 }
 
 export async function getAllPostSlugs(): Promise<string[]> {
-  const res = await fetch(
-    `${WP_API}/posts?per_page=100&status=publish&fields=slug`,
-    { next: { revalidate: 300 } }
-  );
+  // A blog outage should not break the whole site build or the sitemap.
+  let res: Response;
+  try {
+    res = await fetch(
+      `${WP_API}/posts?per_page=100&status=publish&_fields=slug`,
+      { next: { revalidate: 300 } }
+    );
+  } catch {
+    return [];
+  }
 
   if (!res.ok) return [];
 
