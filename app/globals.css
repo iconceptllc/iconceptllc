@@ -1,83 +1,19 @@
 @import "tailwindcss";
 
-/* ============================================
-   Font Face Declarations
-   ============================================ */
-
-/* Font Awesome Brands */
-@font-face {
-  font-family: 'Font Awesome 6 Brands';
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url('/fonts/fa-brands-400.woff2') format('woff2'),
-       url('/fonts/fa-brands-400.ttf') format('truetype');
-}
-
-/* Font Awesome Regular */
-@font-face {
-  font-family: 'Font Awesome 6 Free';
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url('/fonts/fa-regular-400.woff2') format('woff2'),
-       url('/fonts/fa-regular-400.ttf') format('truetype');
-}
-
-/* Font Awesome Solid */
-@font-face {
-  font-family: 'Font Awesome 6 Free';
-  font-style: normal;
-  font-weight: 900;
-  font-display: block;
-  src: url('/fonts/fa-solid-900.woff2') format('woff2'),
-       url('/fonts/fa-solid-900.ttf') format('truetype');
-}
-
-/* Pe Icon 7 Stroke */
-@font-face {
-  font-family: 'Pe-icon-7-stroke';
-  font-style: normal;
-  font-weight: normal;
-  font-display: block;
-  src: url('/fonts/Pe-icon-7-strokebb1d.eot');
-  src: url('/fonts/Pe-icon-7-strokebb1d.eot?#iefix') format('embedded-opentype'),
-       url('/fonts/Pe-icon-7-strokebb1d.woff') format('woff'),
-       url('/fonts/Pe-icon-7-strokebb1d.ttf') format('truetype');
-}
-
-/* Themify Icons */
-@font-face {
-  font-family: 'themify';
-  font-style: normal;
-  font-weight: normal;
-  font-display: block;
-  src: url('/fonts/themify9f24.eot');
-  src: url('/fonts/themify9f24.eot?#iefix') format('embedded-opentype'),
-       url('/fonts/themify9f24.woff') format('woff'),
-       url('/fonts/themify9f24.ttf') format('truetype');
-}
-
-/* ============================================
-   CSS Variables
-   ============================================ */
+/* Site-wide base. Visual language lives in the Spectrum CSS modules (app/_spectrum, app/_site).
+   Logical properties (margin-inline, padding-block, inset-inline...) are used for new rules so an
+   Arabic (dir="rtl") version can mirror the layout without a second stylesheet. */
 
 :root {
   --background: #161616;
   --foreground: #ffffff;
-  --font-primary: "Funnel Display", sans-serif;
-  --font-mozilla: "Mozilla Text", sans-serif;
-  --font-handjet: "Handjet", sans-serif;
+  --font-primary: var(--font-funnel-display), "Funnel Display", sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 }
-
-/* ============================================
-   Base Styles
-   ============================================ */
 
 * {
   box-sizing: border-box;
@@ -87,10 +23,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* E3: anchors and focused fields land clear of the sticky header (66 px) and, on phones, the action bar. */
+  scroll-padding-block: 88px 24px;
 }
+@media (max-width: 760px) { html { scroll-padding-block: 80px calc(96px + env(safe-area-inset-bottom)); } }
 
 body {
-  font-family: "Funnel Display", sans-serif;
+  font-family: var(--font-primary);
   font-size: 16px;
   line-height: 1.2;
   font-weight: 400;
@@ -99,762 +38,63 @@ body {
   -moz-osx-font-smoothing: grayscale;
   word-break: break-word;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden !important;
+  overflow-x: clip;
 }
-
-/* ============================================
-   Preloader Animation
-   ============================================ */
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 2s linear infinite;
-}
-
-/* ============================================
-   Font Utility Classes
-   ============================================ */
-
-.mozilla-font {
-  font-family: "Mozilla Text", sans-serif;
-}
-
-.handjet-font {
-  font-family: "Handjet", sans-serif;
-}
-
-/* ============================================
-   Font Awesome Icon Classes
-   ============================================ */
-
-.fa, .fas, .far, .fab {
-  font-style: normal;
-  font-variant: normal;
-  text-rendering: auto;
-  line-height: 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.fa, .fas {
-  font-family: 'Font Awesome 6 Free';
-  font-weight: 900;
-}
-
-.far {
-  font-family: 'Font Awesome 6 Free';
-  font-weight: 400;
-}
-
-.fab, .fa-brands {
-  font-family: 'Font Awesome 6 Brands';
-  font-weight: 400;
-}
-
-/* Common Font Awesome Icons */
-.fa-star:before { content: "\f005"; }
-.fa-envelope:before { content: "\f0e0"; }
-.fa-x-twitter:before { content: "\e61b"; }
-.fa-instagram:before { content: "\f16d"; }
-.fa-dribbble:before { content: "\f17d"; }
-.fa-linkedin:before { content: "\f0e1"; }
-.fa-chevron-left:before { content: "\f053"; }
-.fa-chevron-right:before { content: "\f054"; }
-
-/* ============================================
-   Themify Icon Classes
-   ============================================ */
-
-[class^="ti-"], [class*=" ti-"] {
-  font-family: 'themify';
-  font-style: normal;
-  font-weight: normal;
-  font-variant: normal;
-  text-transform: none;
-  line-height: 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.ti-align-right:before { content: "\e6a1"; }
-.ti-menu:before { content: "\e68e"; }
-
-/* ============================================
-   Pe Icon 7 Stroke Classes
-   ============================================ */
-
-[class^="pe-"], [class*=" pe-"] {
-  font-family: 'Pe-icon-7-stroke';
-  font-style: normal;
-  font-weight: normal;
-  font-variant: normal;
-  text-transform: none;
-  line-height: 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* ============================================
-   Link Styles
-   ============================================ */
 
 a {
   color: inherit;
   text-decoration: none;
 }
 
-a:hover {
-  color: inherit;
-}
-
-/* ============================================
-   Scrollbar Styles
-   ============================================ */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1a1a1a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #444;
-}
-
-/* ============================================
-   Custom Cursor Styles
-   ============================================ */
-
-.custom-cursor {
-  position: fixed;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  mix-blend-mode: difference;
-}
-
-.cursor-circle {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: #fff;
-  opacity: 1;
-  transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
-}
-
-.cursor-circle.expanded {
-  width: 60px;
-  height: 60px;
-  opacity: 0.2;
-  margin-left: -35px;
-  margin-top: -35px;
-}
-
-/* ============================================
-   WhatsApp Floating Button
-   ============================================ */
-
-.whatsapp-fab {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 99;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.whatsapp-fab:hover {
-  transform: scale(1.12);
-  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.65);
-}
-
-@media (max-width: 768px) {
-  .whatsapp-fab { bottom: 20px; right: 16px; width: 44px; height: 44px; }
-}
-
-/* ============================================
-   Work With Us Button
-   ============================================ */
-
-.work-with-us-btn {
-  display: inline-flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  gap: 10px;
-  padding: 14px 26px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50px;
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  font-size: 14px;
-  transition: all 0.4s ease;
-  background: transparent;
-}
-
-.work-with-us-btn:hover {
-  background: white;
-  color: #1a1a1a;
-  border-color: white;
-}
-
-.work-with-us-btn .btn-icon {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-/* ============================================
-   Shared page layout shell
-   (used by service pages, blog, contact, etc.)
-   ============================================ */
-
-.service-detail-page {
-  min-height: 100vh;
-  background: #0b0b0b;
-  color: white;
-}
-
-.main-container {
-  width: 80%;
-  max-width: 1600px;
-  margin: 0 auto;
-}
-
-.content-wrapper {
-  display: flex;
-  gap: 12px;
-}
-
-.left-spacer {
-  flex-shrink: 0;
-  width: 300px;
-}
-
-.right-content {
-  flex: 1;
-  max-width: 1226px;
-  padding: 20px 0;
-}
-
-.gradient-text {
-  background: linear-gradient(90deg, #7b61ff, #a78bfa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@media (max-width: 1600px) {
-  .main-container { width: 85%; }
-  .left-spacer { width: 280px; }
-}
-
-@media (max-width: 1400px) {
-  .main-container { width: 90%; }
-  .left-spacer { width: 260px; }
-}
-
-@media (max-width: 1366px) {
-  .main-container { width: 92%; }
-  .left-spacer { width: 240px; }
-}
-
-@media (max-width: 1200px) {
-  .main-container { width: 94%; }
-  .left-spacer { width: 220px; }
-}
-
-@media (max-width: 1024px) {
-  .main-container { width: 92%; }
-  .left-spacer { display: none; }
-  .right-content { padding-top: 80px; }
-}
-
-@media (max-width: 768px) {
-  .main-container { width: 100%; padding: 0 15px; }
-}
-
-/* ============================================
-   Blog — Card & Grid
-   ============================================ */
-
-.blog-page-banner {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1300 / 420;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 40px;
-  background: linear-gradient(135deg, #12092e 0%, #1a1040 40%, #0d0b20 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 40px 48px;
-}
-
-.blog-page-banner__overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 70% 50%, rgba(123,97,255,0.18) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.blog-page-banner__text {
-  position: relative;
-  z-index: 1;
-}
-
-.blog-page-banner__label {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: rgba(123, 97, 255, 0.9);
-  background: rgba(123, 97, 255, 0.1);
-  border: 1px solid rgba(123, 97, 255, 0.25);
-  border-radius: 20px;
-  padding: 5px 14px;
-  margin-bottom: 14px;
-}
-
-.blog-page-banner__title {
-  font-size: clamp(28px, 3.5vw, 48px);
-  font-weight: 800;
-  line-height: 1.15;
-  color: #fff;
-  margin: 0 0 10px;
-}
-
-.blog-page-banner__sub {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.5);
-  margin: 0;
-}
-
-.back-pill {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(0,0,0,0.45);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.25);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: rgba(255,255,255,0.9);
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.back-pill:hover {
-  background: rgba(0,0,0,0.65);
-  border-color: rgba(255,255,255,0.5);
-  color: white;
-}
-
-.blog-section {
-  padding-bottom: 60px;
-}
-
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 48px;
-}
-
-@media (max-width: 1200px) {
-  .blog-grid { grid-template-columns: repeat(2, 1fr); }
-  .blog-page-banner { aspect-ratio: unset; min-height: 220px; }
-}
-
-@media (max-width: 680px) {
-  .blog-grid { grid-template-columns: 1fr; }
-  .blog-page-banner { padding: 80px 24px 32px; }
-}
-
-.blog-card {
-  display: flex;
-  flex-direction: column;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  overflow: hidden;
-  text-decoration: none;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.blog-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(123, 97, 255, 0.35);
-  box-shadow: 0 12px 40px rgba(123, 97, 255, 0.12);
-}
-
-.blog-card__image-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #1a1630;
-  overflow: hidden;
-}
-
-.blog-card__image {
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.blog-card:hover .blog-card__image {
-  transform: scale(1.04);
-}
-
-.blog-card__image-placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(123,97,255,0.15), rgba(123,97,255,0.05));
-}
-
-.blog-card__category {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #fff;
-  background: rgba(123, 97, 255, 0.85);
-  border-radius: 20px;
-  padding: 4px 12px;
-  backdrop-filter: blur(8px);
-}
-
-.blog-card__body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  gap: 8px;
-}
-
-.blog-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.blog-card__dot { opacity: 0.4; }
-
-.blog-card__title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.blog-card__excerpt {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.45);
-  line-height: 1.6;
-  margin: 0;
-  flex: 1;
-}
-
-.blog-card__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 13px;
-}
-
-.blog-card__author { color: rgba(255, 255, 255, 0.45); }
-
-.blog-card__arrow {
-  color: rgba(123, 97, 255, 0.8);
-  font-size: 16px;
-  transition: transform 0.2s ease;
-}
-
-.blog-card:hover .blog-card__arrow { transform: translateX(4px); }
-
-.blog-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 48px;
-}
-
-.blog-pagination__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  border: 1px solid rgba(123, 97, 255, 0.3);
-  border-radius: 8px;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 14px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.blog-pagination__btn:hover {
-  background: rgba(123, 97, 255, 0.1);
-  border-color: rgba(123, 97, 255, 0.6);
-  color: #fff;
-}
-
-.blog-pagination__pages { display: flex; gap: 8px; }
-
-.blog-pagination__page {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 14px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.blog-pagination__page:hover,
-.blog-pagination__page.active {
-  background: rgba(123, 97, 255, 0.2);
-  border-color: rgba(123, 97, 255, 0.5);
-  color: #fff;
-}
-
-.blog-empty {
-  padding: 80px 0;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 16px;
-}
-
-/* ============================================
-   Blog — Post Detail
-   ============================================ */
-
-.bp-hero {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1300 / 480;
-  border-radius: 20px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #12092e 0%, #1a1040 100%);
-}
-
-.bp-hero--no-image {
-  aspect-ratio: unset;
-  height: 120px;
-}
-
-.bp-hero__img { object-fit: cover; }
-
-.bp-hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(13,11,32,0.2) 0%, rgba(13,11,32,0.55) 100%);
-}
-
-.bp-article {
-  max-width: 820px;
-  padding: 48px 0 80px;
-}
-
-.bp-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.bp-category {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(123, 97, 255, 0.9);
-  background: rgba(123, 97, 255, 0.1);
-  border: 1px solid rgba(123, 97, 255, 0.25);
-  border-radius: 20px;
-  padding: 4px 14px;
-}
-
-.bp-title {
-  font-size: clamp(26px, 3.5vw, 40px);
-  font-weight: 800;
-  line-height: 1.2;
-  color: #fff;
-  margin: 0 0 20px;
-}
-
-.bp-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.4);
-  margin-bottom: 32px;
-}
-
-.bp-dot { opacity: 0.4; }
-.bp-author { color: rgba(255, 255, 255, 0.55); }
-
-.bp-divider {
-  width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.07);
-  margin-bottom: 40px;
-}
-
-.blog-content {
-  font-size: 17px;
-  line-height: 1.85;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.blog-content h1,
-.blog-content h2,
-.blog-content h3,
-.blog-content h4 {
-  color: #fff;
-  font-weight: 700;
-  margin-top: 40px;
-  margin-bottom: 16px;
-  line-height: 1.3;
-}
-
-.blog-content h2 { font-size: 26px; }
-.blog-content h3 { font-size: 21px; }
-.blog-content h4 { font-size: 18px; }
-.blog-content p { margin-bottom: 20px; }
-
-.blog-content a {
-  color: rgba(123, 97, 255, 0.9);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.blog-content a:hover { color: #fff; }
-
-.blog-content ul,
-.blog-content ol {
-  margin-bottom: 20px;
-  padding-left: 24px;
-}
-
-.blog-content li { margin-bottom: 8px; }
-
-.blog-content blockquote {
-  border-left: 3px solid rgba(123, 97, 255, 0.6);
-  padding: 16px 24px;
-  margin: 28px 0;
-  background: rgba(123, 97, 255, 0.06);
-  border-radius: 0 8px 8px 0;
-  color: rgba(255, 255, 255, 0.65);
-  font-style: italic;
-}
-
-.blog-content img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  margin: 28px 0;
-}
-
-.blog-content pre {
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 20px;
-  overflow-x: auto;
-  margin-bottom: 24px;
-  font-size: 14px;
-}
-
-.blog-content code {
-  font-family: monospace;
-  font-size: 0.9em;
-  background: rgba(123, 97, 255, 0.12);
-  border-radius: 4px;
-  padding: 2px 6px;
-  color: rgba(200, 180, 255, 0.9);
-}
-
-.blog-content pre code { background: none; padding: 0; }
-
-.blog-content hr {
-  border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin: 40px 0;
-}
-
-.blog-content figure { margin: 28px 0; }
-
-.blog-content figcaption {
-  text-align: center;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
-  margin-top: 8px;
-}
-
-.bp-back {
-  margin-top: 60px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.bp-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: rgba(123, 97, 255, 0.85);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.2s ease, gap 0.2s ease;
-}
-
-.bp-back-link:hover {
-  color: #fff;
-  gap: 12px;
-}
-
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Shared base for the Phase 3 concepts. Each concept adds its own CSS module. */
+.site-root {
+  --spectrum: linear-gradient(in oklch 90deg, #ff3b30, #ff9f0a, #ffd60a, #34c759, #0a84ff, #5e5ce6, #bf5af2);
+  min-height: 100svh;
+}
+/* Fallback for browsers without gradient interpolation in oklch */
+@supports not (background: linear-gradient(in oklch 90deg, red, blue)) {
+  .site-root { --spectrum: linear-gradient(90deg, #ff3b30, #ff9f0a, #ffd60a, #34c759, #0a84ff, #5e5ce6, #bf5af2); }
+}
+.site-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.site-root img { max-width: 100%; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; inset-inline-start: 12px; top: -60px; z-index: 10000; padding: 10px 14px;
+  background: #fff; color: #000; border-radius: 8px; font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Shared click-to-play button over a poster */
+.reel-play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 20px; border-radius: 999px; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, 0.92); color: #111; font: 600 15px/1 var(--font-funnel-display, sans-serif);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: scale 160ms cubic-bezier(.2,.8,.2,1), background 160ms;
+}
+@media (hover: hover) { .reel-play:hover { scale: 1.04; background: #fff; } }
+.reel-play:active { scale: 0.97; }
+@media (max-width: 600px) { .reel-play span { display: none; } .reel-play { padding: 16px; } }
+
+/* Below-the-fold sections skip layout and paint until they approach the viewport (Phase 4B: shortens the
+   first layout after a route change). The intrinsic size keeps the scrollbar and anchors stable. */
+main section ~ section ~ section { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+
+/* E8: media fallbacks. A cover image that fails to load leaves a calm tinted block, never a broken icon. */
+.site-root img[data-nimg="fill"] { background-color: oklch(0.5 0.03 280 / 0.14); color: transparent; }
+.reel-yt {
+  position: absolute; inset-inline-end: 10px; inset-block-end: 10px; z-index: 2; padding: 6px 10px; border-radius: 999px;
+  background: rgb(0 0 0 / 0.72); color: #fff; font: 500 12px/1 var(--font-mono, monospace); text-decoration: underline;
+}
+@media (forced-colors: active) { .reel-yt { border: 1px solid CanvasText; } }

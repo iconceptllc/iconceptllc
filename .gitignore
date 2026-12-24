@@ -43,3 +43,20 @@ imagekit-urls.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local tooling and private project documents (never publish: the repo is public)
+.codex_tmp/
+.claude/settings.local.json
+docs/private/
+docs/security.md
+docs/known-issues.md
+docs/phase-*-report.md
+
+# local enquiry mock store and alternate build output
+/.data/
+/.next-*/
+
+# Cloudflare Workers build output and local secrets (OpenNext / wrangler)
+/.open-next/
+/.wrangler/
+.dev.vars*

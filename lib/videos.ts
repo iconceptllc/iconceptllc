@@ -1,5 +1,5 @@
 // Add a YouTube ID only after verifying that it is the matching, embeddable video.
-// Cloudinary URLs remain in lib/cloudinary.ts for rollback.
+// Videos moved from Cloudinary to YouTube; the old Cloudinary map is in git history (tag phase-2-pre-cleanup).
 export type VideoKey =
   | "iconcept-showreel"
   | "anamorphic"
