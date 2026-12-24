@@ -35,7 +35,9 @@ export interface WPPost {
   slug: string;
   status: string;
   date: string;
+  date_gmt: string;
   modified: string;
+  modified_gmt: string;
   title: { rendered: string };
   excerpt: { rendered: string };
   content: { rendered: string };
